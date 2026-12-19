@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/archivo_black"
+            android:lineSpacingMultiplier="0.85"
+            android:text="@string/take_attendance_stacked"
+            android:textColor="@color/ink"
+            android:textSize="40sp" />
+
+        <!-- tap to pick another day -->
+        <TextView
+            android:id="@+id/dateText"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_yellow"
+            android:fontFamily="@font/archivo_black"
+            android:gravity="center"
+            android:paddingBottom="4dp"
+            android:textColor="@color/ink"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="@string/tap_date"
+            android:textColor="@color/ink_soft"
+            android:textSize="13sp" />
+
+        <ListView
+            android:id="@+id/studentList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/card_white"
+            android:choiceMode="multipleChoice"
+            android:divider="@color/ink"
+            android:dividerHeight="2dp"
+            android:paddingStart="3dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="7dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/saveButton"
+            style="@style/BrutButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_lime"
+            android:text="@string/save_attendance" />
+
+    </LinearLayout>
+
+</LinearLayout>

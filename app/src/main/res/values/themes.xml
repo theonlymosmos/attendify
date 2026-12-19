@@ -1,0 +1,33 @@
+<resources>
+    <!-- light only, bold blocks style -->
+    <style name="Base.Theme.AttendanceApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/ink</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.AttendanceApp" parent="Base.Theme.AttendanceApp" />
+
+    <!-- big chunky button -->
+    <style name="BrutButton">
+        <item name="android:layout_height">64dp</item>
+        <item name="android:fontFamily">@font/archivo_black</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <!-- outlined text box -->
+    <style name="BrutInput">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/brut_input</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/ink_soft</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>
