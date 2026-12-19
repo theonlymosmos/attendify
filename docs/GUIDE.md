@@ -86,13 +86,47 @@ attendance (student_id, date, status 1/0, PRIMARY KEY(student_id, date))  -- del
 
 Absences = `SELECT COUNT(*) FROM attendance WHERE student_id = ? AND status = 0`.
 
-## Lab mapping
+## How the code connects to the labs
 
-| Lab | Used for |
-|---|---|
-| Lab 1: activities, `EditText`, `Button`, `findViewById`, explicit `Intent` | every screen, and the main screen's buttons |
-| Lab 2: XML layouts (`LinearLayout`), `strings.xml` resources | all layouts; all text lives in `res/values/strings.xml` |
-| Extra (not in the labs) | SQLite, `ListView`, `DatePickerDialog`, notifications |
+Most of the app is plain lab material. A few parts go further because a feature needed them; each comes with a one-line reason you can give.
+
+### Straight from the labs
+
+| In our code | Where | Lab |
+|---|---|---|
+| `setContentView(R.layout.activity_main)` shows a screen | every `onCreate` | Lab 1 |
+| `findViewById(R.id.studentName)` grabs a view from the XML | `MainActivity.java:41` | Lab 1 |
+| `studentName.getText().toString()` reads what was typed | `MainActivity.addStudent()` | Lab 1 (`sendMessage`) |
+| `new Intent(MainActivity.this, AttendanceActivity.class)` + `startActivity(intent)` opens another screen | `MainActivity.java:56` | Lab 1 (`DisplayMessageActivity`) |
+| A new screen is registered in `AndroidManifest.xml` | `<activity android:name=".StudentListActivity">` | Lab 1/2 (`ChildActivity`) |
+| Screens built from `LinearLayout` + `TextView` / `EditText` / `Button` | `res/layout/*.xml` | Lab 1/2 |
+| All UI text kept in `res/values/strings.xml` | `@string/take_attendance` | Lab 2 |
+| `Toast.makeText(...).show()` for short messages | add / remove / save | Lab 2 (`openSearch`) |
+
+### Same idea, shorter syntax
+
+```java
+// lab style
+addButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) { addStudent(); }
+});
+
+// our code: the same thing written as a Java lambda
+addButton.setOnClickListener(v -> addStudent());
+```
+
+### Beyond the labs, and why
+
+| What | Where | Why we needed it (say this) |
+|---|---|---|
+| **SQLite database** | `DatabaseHelper`, `StudentManager`, `AttendanceManager` | Students and attendance must still be there after the app closes. Two tables, simple SQL. |
+| **ListView with checkboxes** | `AttendanceActivity.loadStudents()` | One tick per student = present. `isItemChecked(i)` tells us who is present. |
+| **DatePickerDialog** | `AttendanceActivity.pickDate()` | Attendance for different days, otherwise nobody can reach 4 absences. |
+| **Notifications** | `NotificationHelper.show()` | Feature 4 literally asks for notifications. |
+| **Permission on Android 13+** | `MainActivity.askNotificationPermission()` | New Android blocks notifications until the user allows them. |
+| **Inflating a row layout** | `getLayoutInflater().inflate(R.layout.item_student, ...)` | Same as a layout file, just used once per student in a loop. |
+| **XML shapes for the design** | `res/drawable/*.xml` | Colors, outlines and shadows drawn in XML. No libraries, no images. |
 
 ## GUI and identity
 
