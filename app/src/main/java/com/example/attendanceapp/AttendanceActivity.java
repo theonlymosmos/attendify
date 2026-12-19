@@ -1,7 +1,13 @@
 package com.example.attendanceapp;
 
 import android.app.DatePickerDialog;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.TypefaceSpan;
 import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -69,14 +75,23 @@ public class AttendanceActivity extends AppCompatActivity {
 
         students = studentManager.getStudents();
 
-        ArrayList<String> names = new ArrayList<>();
+        ArrayList<CharSequence> names = new ArrayList<>();
 
         for (Student student : students) {
-            names.add(student.getName()
-                    + "\nID: " + student.getId());
+            String name = student.getName().toUpperCase();
+            SpannableString row = new SpannableString(name + "\nID " + student.getId());
+
+            // ID line: smaller, gray, monospace
+            int start = name.length() + 1;
+            int end = row.length();
+            row.setSpan(new TypefaceSpan("monospace"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            row.setSpan(new ForegroundColorSpan(Color.parseColor("#4A4A4A")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            row.setSpan(new RelativeSizeSpan(0.85f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+            names.add(row);
         }
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(
                 this,
                 R.layout.item_check,
                 names
@@ -157,9 +172,8 @@ public class AttendanceActivity extends AppCompatActivity {
             int count = attendanceManager.getAbsenceCount(student.getId());
 
             if (count > AttendanceManager.ABSENCE_LIMIT) {
-                String firstName = student.getName().split(" ")[0];
-                String msg = "Hello " + firstName + ", you have been absent " + count
-                        + " times. Please contact your instructor to avoid losing course credit.";
+                String msg = count + " absences and counting. One more skip and the course credit "
+                        + "is on the line, time to talk to your instructor.";
 
                 int id = student.getId().hashCode(); // number id for the notification
                 NoteItem note = new NoteItem(id, id, student.getName(), student.getId(),

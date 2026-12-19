@@ -130,11 +130,11 @@ public class MainActivity extends AppCompatActivity {
 
     private void confirmDelete(String id) {
 
-        new AlertDialog.Builder(this)
-                .setTitle("Remove Student")
-                .setMessage("Are you sure you want to remove this student?")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Delete", (dialog, which) -> {
+        AlertDialog removeDialog = new AlertDialog.Builder(this, R.style.BrutDialog)
+                .setTitle("Remove student " + id + "?")
+                .setMessage("Their attendance will be deleted too.")
+                .setNegativeButton("Keep", null)
+                .setPositiveButton("Remove", (dialog, which) -> {
 
                     if (manager.removeStudent(id)) {
 
@@ -154,7 +154,13 @@ public class MainActivity extends AppCompatActivity {
                                 Toast.LENGTH_SHORT).show();
                     }
 
-                }).show();
+                }).create();
+
+        removeDialog.show();
+        // outlined block + red Remove button, same style as the app
+        removeDialog.getWindow().setBackgroundDrawableResource(R.drawable.card_white);
+        removeDialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getColor(R.color.red_ink));
+        removeDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(getColor(R.color.ink));
     }
 
     private void updateStudentsList() {

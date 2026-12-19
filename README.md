@@ -11,12 +11,14 @@ Android app · Wireless &amp; Mobile Networks course · Cairo University</p>
   <img src="docs/screens/student_list.png" width="260" alt="Student list">
 </p>
 
+📖 **Discussing it with the TA?** Read the [screen-by-screen guide](docs/GUIDE.md) (every screenshot is mapped to its code) and the [design system](DESIGN.md).
+
 ## Features
 
 | # | Feature | Where |
 |---|---------|-------|
 | 1 | See the list of students, with each one's absence count | `StudentListActivity` |
-| 2 | Add / remove students | `MainActivity` + `StudentManager` |
+| 2 | Add / remove students (asks before deleting) | `MainActivity` + `StudentManager` |
 | 3 | Take attendance for any day (tap the date to change it) | `AttendanceActivity` + `AttendanceManager` |
 | 4 | Notification for any student with **more than 3 absences** 💀 | `NotificationHelper` (called after saving attendance) |
 
@@ -41,7 +43,7 @@ MainActivity ──Intent──▶ AttendanceActivity ──save──▶ SQLite
 
 ## Look
 
-Neo-brutalist "bold blocks": thick black outlines, hard shadows, loud colors, and buttons that drop when you press them. Font: Archivo Black (OFL).
+Neo-brutalist "bold blocks": thick black outlines, hard shadows, loud colors, and buttons that drop when you press them. Students over 3 absences get a tilted red skull badge. Font: Archivo Black (OFL).
 
 | Ink | Paper | Blue | Pink | Lime | Yellow | Red |
 |---|---|---|---|---|---|---|

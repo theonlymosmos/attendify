@@ -9,6 +9,13 @@
 
     <style name="Theme.AttendanceApp" parent="Base.Theme.AttendanceApp" />
 
+    <!-- remove dialog: white block with outline -->
+    <style name="BrutDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/card_white</item>
+        <item name="colorAccent">@color/red_ink</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+    </style>
+
     <!-- big chunky button -->
     <style name="BrutButton">
         <item name="android:layout_height">64dp</item>

@@ -1,24 +1,24 @@
 <resources>
     <string name="app_name">Attendify</string>
-    <string name="tag">CAIRO UNIVERSITY &#183; ATTENDANCE</string>
+    <string name="tag">CAIRO UNIVERSITY</string>
     <string name="total_students">STUDENTS</string>
     <string name="danger_zone">DANGER ZONE</string>
-    <string name="take_attendance">Take attendance  &#8594;</string>
+    <string name="take_attendance">Take attendance</string>
     <string name="take_attendance_stacked">TAKE\nATTENDANCE</string>
     <string name="student_list">Student list</string>
     <string name="student_list_stacked">STUDENT\nLIST</string>
     <string name="manage_students">ADD / REMOVE</string>
     <string name="hint_name">Student name</string>
     <string name="hint_id">Student ID</string>
-    <string name="add">+ Add</string>
+    <string name="add">Add</string>
     <string name="remove">Remove</string>
     <string name="registered_students">STUDENTS</string>
-    <string name="no_students">No students yet. Add one above.</string>
+    <string name="no_students">Nobody here yet. Add your first student below.</string>
     <string name="tap_date">Tap the date to change it. Tick = present.</string>
     <string name="save_attendance">Save attendance</string>
 
     <!-- notifications (feature 4) -->
     <string name="channel_name">Absence alerts</string>
     <string name="channel_desc">Warnings for students with too many absences</string>
-    <string name="notif_title">Attendance warning</string>
+    <string name="notif_title">Danger zone</string>
 </resources>

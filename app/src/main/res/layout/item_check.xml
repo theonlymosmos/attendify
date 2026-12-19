@@ -12,5 +12,7 @@
     android:paddingTop="10dp"
     android:paddingEnd="16dp"
     android:paddingBottom="10dp"
+    android:fontFamily="@font/archivo_black"
+    android:lineSpacingExtra="2dp"
     android:textColor="@color/ink"
-    android:textSize="16sp" />
+    android:textSize="15sp" />
