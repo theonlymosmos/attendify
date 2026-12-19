@@ -12,7 +12,7 @@ Android app · Wireless &amp; Mobile Networks course · Cairo University</p>
 </p>
 
 
-**[Download the APK](https://github.com/theonlymosmos/attendify/releases/latest/download/Attendify.apk)** � **Docs:** [Code guide](docs/GUIDE.md) · [Design system](DESIGN.md)
+**[Download the APK](https://github.com/theonlymosmos/attendify/releases/latest/download/Attendify.apk)** · **Docs:** [Code guide](docs/GUIDE.md) · [Design system](DESIGN.md)
 
 ## Features
 
