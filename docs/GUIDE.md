@@ -1,4 +1,4 @@
-# Attendify: discussion guide
+# Attendify: code guide
 
 A quick map from every screen to the code behind it. Open the project in Android Studio and follow along. Paths are under `app/src/main/`; line numbers match the code on `main`.
 

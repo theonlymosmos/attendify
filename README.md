@@ -11,7 +11,8 @@ Android app · Wireless &amp; Mobile Networks course · Cairo University</p>
   <img src="docs/screens/student_list.png" width="260" alt="Student list">
 </p>
 
-📖 **Discussing it with the TA?** Read the [screen-by-screen guide](docs/GUIDE.md) (every screenshot is mapped to its code) and the [design system](DESIGN.md).
+
+**Docs:** [Code guide](docs/GUIDE.md) · [Design system](DESIGN.md)
 
 ## Features
 
@@ -20,7 +21,7 @@ Android app · Wireless &amp; Mobile Networks course · Cairo University</p>
 | 1 | See the list of students, with each one's absence count | `StudentListActivity` |
 | 2 | Add / remove students (asks before deleting) | `MainActivity` + `StudentManager` |
 | 3 | Take attendance for any day (tap the date to change it) | `AttendanceActivity` + `AttendanceManager` |
-| 4 | Notification for any student with **more than 3 absences** 💀 | `NotificationHelper` (called after saving attendance) |
+| 4 | Notification for any student with **more than 3 absences** | `NotificationHelper` (called after saving attendance) |
 
 ## How it works
 
